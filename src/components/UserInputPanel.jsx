@@ -5,18 +5,17 @@ import { PERSONAS } from "../utils/constants.js";
  * User input panel component for entering messages and selecting personas
  */
 const UserInputPanel = ({
-  userId,
   userState,
   onPersonaChange,
   onInputChange,
   onSend,
 }) => (
   <div className="bg-white p-4 rounded-lg shadow">
-    <h2 className="font-semibold mb-2">User {userId}</h2>
+    <h2 className="font-semibold mb-2">User</h2>
     <select
       className="border p-2 rounded w-full"
-      value={userState[userId].persona}
-      onChange={(e) => onPersonaChange(userId, e.target.value)}
+      value={userState.persona}
+      onChange={(e) => onPersonaChange(e.target.value)}
     >
       {PERSONAS.map((persona) => (
         <option key={persona}>{persona}</option>
@@ -25,12 +24,12 @@ const UserInputPanel = ({
     <textarea
       className="border p-2 rounded w-full mt-3"
       rows={4}
-      value={userState[userId].input}
-      onChange={(e) => onInputChange(userId, e.target.value)}
+      value={userState.input}
+      onChange={(e) => onInputChange(e.target.value)}
       placeholder="Type message..."
     />
     <button
-      onClick={() => onSend(userId)}
+      onClick={() => onSend()}
       className="mt-3 bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700"
     >
       Send

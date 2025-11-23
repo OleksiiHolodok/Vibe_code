@@ -8,8 +8,7 @@ import { finalRewrite } from "./utils/wooLanguage.js";
  * Main Woo-Woo Chat Application
  *
  * Features:
- * - Two users (A, B)
- * - Personas: Yoda or Trump (labels only — do NOT change speech)
+ * - Single user with switchable personas (Yoda or Trump)
  * - Woo-language rewriting rules:
  *   1. Every word → count vowels → repeat base syllable
  *   2. Short words (<6 letters) use "woo"; long words use "waa"
@@ -25,53 +24,50 @@ export default function WooWooChat() {
   /**
    * Handle persona selection change
    */
-  const handlePersonaChange = useCallback((userId, persona) => {
+  const handlePersonaChange = useCallback((persona) => {
     setUserState((prev) => ({
       ...prev,
-      [userId]: { ...prev[userId], persona },
+      persona,
     }));
   }, []);
 
   /**
    * Handle message input change
    */
-  const handleInputChange = useCallback((userId, input) => {
+  const handleInputChange = useCallback((input) => {
     setUserState((prev) => ({
       ...prev,
-      [userId]: { ...prev[userId], input },
+      input,
     }));
   }, []);
 
   /**
    * Handle message send
    */
-  const handleSendMessage = useCallback(
-    (userId) => {
-      const input = userState[userId].input.trim();
-      if (!input) return;
+  const handleSendMessage = useCallback(() => {
+    const input = userState.input.trim();
+    if (!input) return;
 
-      const persona = userState[userId].persona;
-      const rewritten = finalRewrite(input);
+    const persona = userState.persona;
+    const rewritten = finalRewrite(input);
 
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: Date.now() + Math.random(),
-          user: userId,
-          persona,
-          original: input,
-          rewritten,
-          time: new Date().toLocaleTimeString(),
-        },
-      ]);
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: Date.now() + Math.random(),
+        user: "User",
+        persona,
+        original: input,
+        rewritten,
+        time: new Date().toLocaleTimeString(),
+      },
+    ]);
 
-      setUserState((prev) => ({
-        ...prev,
-        [userId]: { ...prev[userId], input: "" },
-      }));
-    },
-    [userState]
-  );
+    setUserState((prev) => ({
+      ...prev,
+      input: "",
+    }));
+  }, [userState]);
 
   /**
    * Clear all messages
@@ -83,16 +79,8 @@ export default function WooWooChat() {
   return (
     <div className="min-h-screen bg-gray-100 p-6">
       <h1 className="text-3xl font-bold mb-6">Woo-Woo Chat – Final MVP</h1>
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <UserInputPanel
-          userId="A"
-          userState={userState}
-          onPersonaChange={handlePersonaChange}
-          onInputChange={handleInputChange}
-          onSend={handleSendMessage}
-        />
-        <UserInputPanel
-          userId="B"
           userState={userState}
           onPersonaChange={handlePersonaChange}
           onInputChange={handleInputChange}
